@@ -1,0 +1,36 @@
+{
+  "name": "@createworker/mcp",
+  "version": "1.0.0",
+  "description": "MCP (Model Context Protocol) server for CreateWorker — drive AI workers from Claude Code, Claude Desktop, Cursor, and other MCP clients.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "createworker-mcp": "./dist/index.js" },
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./http": { "types": "./dist/http.d.ts", "import": "./dist/http.js", "require": "./dist/http.cjs" },
+    "./tools": { "types": "./dist/tools.d.ts", "import": "./dist/tools.js", "require": "./dist/tools.cjs" }
+  },
+  "files": ["dist"],
+  "engines": { "node": ">=18" },
+  "publishConfig": { "access": "public" },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean && tsup src/http.ts src/tools.ts --format esm,cjs --dts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["createworker", "mcp", "model-context-protocol", "claude", "claude-code", "cursor", "ai", "agents"],
+  "homepage": "https://github.com/CreateWorkerAI/createworker-mcp",
+  "repository": { "type": "git", "url": "https://github.com/CreateWorkerAI/createworker-mcp.git" },
+  "dependencies": {
+    "@createworker/sdk": "^1.0.0",
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0"
+  }
+}
