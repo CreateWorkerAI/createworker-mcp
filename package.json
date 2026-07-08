@@ -1,6 +1,6 @@
 {
   "name": "@createworker/mcp",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "MCP (Model Context Protocol) server for CreateWorker — drive AI workers from Claude Code, Claude Desktop, Cursor, and other MCP clients.",
   "license": "MIT",
   "type": "module",
@@ -24,7 +24,7 @@
   "homepage": "https://github.com/CreateWorkerAI/createworker-mcp",
   "repository": { "type": "git", "url": "https://github.com/CreateWorkerAI/createworker-mcp.git" },
   "dependencies": {
-    "@createworker/sdk": "^1.1.0",
+    "@createworker/sdk": "^1.2.0",
     "@modelcontextprotocol/sdk": "^1.29.0",
     "zod": "^4.0.0"
   },

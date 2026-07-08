@@ -54,9 +54,9 @@ export function buildTools(cw: CreateWorker): ToolDef[] {
     {
       name: "worker_create",
       title: "Create worker",
-      description: "Create a worker. roleKey is a CreateWorker role (e.g. OPERATIONS_ASSISTANT, CUSTOMER_SUPPORT_AGENT, RESEARCH_ANALYST). Autonomy defaults per role.",
-      inputSchema: { name: s("display name"), roleKey: s("role key, e.g. OPERATIONS_ASSISTANT") },
-      handler: async (a) => ok(await cw.workers.create({ name: a.name as string, roleKey: a.roleKey as string })),
+      description: "Create a worker. roleKey is a CreateWorker role (e.g. OPERATIONS_ASSISTANT, CUSTOMER_SUPPORT_AGENT, RESEARCH_ANALYST). Autonomy defaults per role. Set externalExecutor:true to have an external runner execute its tasks (held as ASSIGNED) instead of CreateWorker's models.",
+      inputSchema: { name: s("display name"), roleKey: s("role key, e.g. OPERATIONS_ASSISTANT"), externalExecutor: z.boolean().optional() },
+      handler: async (a) => ok(await cw.workers.create({ name: a.name as string, roleKey: a.roleKey as string, externalExecutor: a.externalExecutor as boolean | undefined })),
     },
     {
       name: "worker_update",
@@ -149,6 +149,27 @@ export function buildTools(cw: CreateWorker): ToolDef[] {
         format: a.format as "markdown" | "text" | "json" | undefined,
         links: a.links as { label: string; url: string }[] | undefined,
       })),
+    },
+    {
+      name: "chat_pending",
+      title: "List chats awaiting my reply",
+      description: "For external-executor workers: dashboard chat messages a user sent that are waiting for me (the runner) to answer. Each turn includes recent conversation context and its sessionId. Poll this, then reply with chat_reply.",
+      inputSchema: { workerId: z.string().optional(), limit: z.number().int().min(1).max(100).optional() },
+      handler: async (a) => ok(await cw.chat.pending({ workerId: a.workerId as string | undefined, limit: a.limit as number | undefined })),
+    },
+    {
+      name: "chat_history",
+      title: "Get chat session messages",
+      description: "Full message history for a chat session (build context before replying).",
+      inputSchema: { sessionId: s("the chat session id") },
+      handler: async (a) => ok(await cw.chat.messages(a.sessionId as string)),
+    },
+    {
+      name: "chat_reply",
+      title: "Reply to a chat",
+      description: "Post my reply to a chat session for an external worker. The user sees it in the CreateWorker dashboard chat, as if the worker answered.",
+      inputSchema: { sessionId: s("the chat session id"), content: s("the reply text (markdown ok)") },
+      handler: async (a) => ok(await cw.chat.reply(a.sessionId as string, { content: a.content as string })),
     },
     {
       name: "approval_decide",
