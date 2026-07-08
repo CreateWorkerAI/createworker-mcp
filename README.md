@@ -48,7 +48,7 @@ Add to `.cursor/mcp.json` (same `command`/`args`/`env` shape as above).
 
 ## Tools
 
-Workers (`workers_list`, `worker_get/create/update/delete`) · Tasks (`tasks_list`, `task_get/create/cancel/wait/deliverables`) · `approval_decide` · `clarification_answer` · `deliverable_get` · Knowledge (`knowledge_list/get/create/delete`) · Integrations — connect your own app (`connections_list`, `connection_create_api`, `connection_create_webhook`, `connection_delete`, `bindings_list`, `binding_create`, `binding_delete`) · `webhook_register` · `account_get`, `usage_list`.
+Workers (`workers_list`, `worker_get/create/update/delete` — `create`/`update` take `externalExecutor`) · Tasks (`tasks_list`, `task_get/create/cancel/wait/deliverables`) · External-worker runner (`task_claim`, `task_progress`, `deliverable_submit`) · Chat (`chat_pending`, `chat_history`, `chat_reply`) · `approval_decide` · `clarification_answer` · `deliverable_get` · Knowledge (`knowledge_list/get/create/delete`) · Integrations — connect your own app (`connections_list`, `connection_create_api`, `connection_create_webhook`, `connection_delete`, `bindings_list`, `binding_create`, `binding_delete`) · `webhook_register` · `account_get`, `usage_list`.
 
 A key's scopes and each worker's autonomy level still bound what actually executes — write actions stay approval-gated unless a worker is set to auto-execute.
 
@@ -56,6 +56,7 @@ A key's scopes and each worker's autonomy level still bound what actually execut
 
 - "List my CreateWorker workers, then create a task for the support worker to summarize today's tickets and wait for the result."
 - "Connect my site's API (https://api.example.com, bearer token) and bind it to my content worker so it can publish posts."
+- "Be the runner for my external worker: poll `tasks_list` for ASSIGNED tasks, `task_claim` the oldest, do the work, and `deliverable_submit` the result. Also answer any `chat_pending` messages with `chat_reply`." (see the External Workers guide)
 
 ## License
 

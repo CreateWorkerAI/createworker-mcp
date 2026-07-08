@@ -1,6 +1,6 @@
 {
   "name": "@createworker/mcp",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "MCP (Model Context Protocol) server for CreateWorker — drive AI workers from Claude Code, Claude Desktop, Cursor, and other MCP clients.",
   "license": "MIT",
   "type": "module",
